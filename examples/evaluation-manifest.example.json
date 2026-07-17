@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "name": "example inspection",
+      "workbook": "workbook.xlsx",
+      "projection": "inspection",
+      "assertions": [
+        {"pointer": "/status", "op": "eq", "expected": "ok"},
+        {"pointer": "/sheets", "op": "length_gte", "expected": 1}
+      ]
+    }
+  ]
+}

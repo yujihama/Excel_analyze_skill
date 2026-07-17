@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/evaluation-manifest-v1.schema.json",
+  "title": "Excel Corpus Evaluation Manifest 1.0",
+  "type": "object",
+  "required": ["cases"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["workbook", "assertions"],
+        "properties": {
+          "name": {"type": "string"},
+          "workbook": {"type": "string", "minLength": 1},
+          "projection": {"enum": ["inspection", "application"]},
+          "config": {"type": "string"},
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pointer"],
+              "properties": {
+                "pointer": {"type": "string"},
+                "op": {
+                  "enum": ["eq", "ne", "exists", "not_exists", "truthy", "falsy", "length_eq", "length_gte", "contains", "gte", "lte"]
+                },
+                "expected": {},
+                "description": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

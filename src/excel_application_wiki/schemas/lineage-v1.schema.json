@@ -1,0 +1,85 @@
+{
+  "$id": "https://openai.example/schemas/excel-application-wiki/lineage-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "analysis_scope": {
+      "type": "object"
+    },
+    "cycles": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "additionalProperties": true,
+        "required": [
+          "from",
+          "to",
+          "type",
+          "resolution"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "inputs": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "type",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "options": {
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "statistics": {
+      "type": "object"
+    },
+    "unresolved_dependencies": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "inputs",
+    "options",
+    "statistics",
+    "nodes",
+    "edges",
+    "unresolved_dependencies",
+    "cycles",
+    "errors",
+    "analysis_scope"
+  ],
+  "title": "Excel Repository Lineage",
+  "type": "object"
+}

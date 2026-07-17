@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/diff-v1.schema.json",
+  "title": "Excel Semantic Diff 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "before",
+    "after",
+    "summary",
+    "sheets",
+    "formulas",
+    "defined_names",
+    "tables",
+    "charts",
+    "connections",
+    "external_links",
+    "pivot_caches",
+    "analysis_scope"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["changed", "unchanged"]},
+    "before": {"type": "object"},
+    "after": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": ["change_count", "added", "removed", "modified", "truncated"]
+    },
+    "workbook": {"type": "object"},
+    "sheets": {"$ref": "#/$defs/changeSection"},
+    "formulas": {"$ref": "#/$defs/changeSection"},
+    "defined_names": {"$ref": "#/$defs/changeSection"},
+    "tables": {"$ref": "#/$defs/changeSection"},
+    "charts": {"$ref": "#/$defs/changeSection"},
+    "connections": {"$ref": "#/$defs/changeSection"},
+    "external_links": {"$ref": "#/$defs/changeSection"},
+    "pivot_caches": {"$ref": "#/$defs/changeSection"},
+    "impact": {"type": ["object", "null"]},
+    "analysis_scope": {"type": "object"}
+  },
+  "$defs": {
+    "changeSection": {
+      "type": "object",
+      "required": ["added", "removed", "modified", "counts", "truncated"],
+      "properties": {
+        "added": {"type": "array"},
+        "removed": {"type": "array"},
+        "modified": {"type": "array"},
+        "counts": {"type": "object"},
+        "truncated": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

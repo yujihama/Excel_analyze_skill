@@ -1,0 +1,92 @@
+{
+  "$id": "https://openai.example/schemas/excel-application-wiki/formula-analysis-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "ast": {
+      "additionalProperties": true,
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "root": {},
+        "state": {
+          "enum": [
+            "parsed",
+            "partial",
+            "fallback",
+            "not_requested"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "diagnostics"
+      ],
+      "type": "object"
+    },
+    "defined_names": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "dynamic_array": {
+      "type": "object"
+    },
+    "dynamic_references": {
+      "type": "object"
+    },
+    "function_counts": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "functions": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "operators": {
+      "type": "object"
+    },
+    "references": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "scope_analysis": {
+      "type": "object"
+    },
+    "structured_references": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "volatility": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "references",
+    "structured_references",
+    "defined_names",
+    "operators",
+    "ast",
+    "functions",
+    "scope_analysis",
+    "volatility",
+    "dynamic_array",
+    "dynamic_references"
+  ],
+  "title": "Excel Formula Static Analysis",
+  "type": "object"
+}

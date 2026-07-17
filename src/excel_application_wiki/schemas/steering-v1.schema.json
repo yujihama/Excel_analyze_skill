@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/steering-v1.schema.json",
+  "title": "Excel Wiki Steering 1.0",
+  "type": "object",
+  "properties": {
+    "language": {"type": "string"},
+    "sheet_roles": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["input", "calculation", "data", "report", "dashboard", "support_hidden", "mixed", "unknown"]
+      }
+    },
+    "semantic_hints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string"}
+      }
+    },
+    "exclude_sheets": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "business_terms": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}},
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["term"],
+            "properties": {
+              "term": {"type": "string"},
+              "definition": {"type": ["string", "number", "boolean"]}
+            },
+            "additionalProperties": true
+          }
+        }
+      ]
+    },
+    "workbook_notes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"type": "string"},
+          {
+            "type": "object",
+            "required": ["content"],
+            "properties": {"content": {"type": "string"}},
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {"title": {"type": "string"}},
+        "additionalProperties": true
+      }
+    },
+    "options": {"type": "object"}
+  },
+  "additionalProperties": true
+}

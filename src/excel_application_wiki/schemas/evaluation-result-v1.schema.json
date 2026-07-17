@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/evaluation-result-v1.schema.json",
+  "title": "Excel Corpus Evaluation Result 1.0",
+  "type": "object",
+  "required": ["schema_version", "status", "manifest", "summary", "cases"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["passed", "failed"]},
+    "manifest": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "required": [
+        "case_count",
+        "passed_cases",
+        "failed_cases",
+        "assertion_count",
+        "passed_assertions",
+        "failed_assertions"
+      ],
+      "additionalProperties": true
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "workbook", "projection", "passed", "assertions"],
+        "properties": {
+          "name": {"type": "string"},
+          "workbook": {"type": "string"},
+          "projection": {"enum": ["inspection", "application"]},
+          "passed": {"type": "boolean"},
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pointer", "operator", "passed", "exists", "actual"],
+              "additionalProperties": true
+            }
+          },
+          "diagnostics": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

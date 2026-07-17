@@ -1,0 +1,29 @@
+{
+  "language": "ja",
+  "sheet_roles": {
+    "入力": "input",
+    "計算*": "calculation",
+    "ダッシュボード": "dashboard"
+  },
+  "exclude_sheets": [
+    "一時_*"
+  ],
+  "business_terms": {
+    "粗利": "売上高から売上原価を控除した金額"
+  },
+  "workbook_notes": [
+    {
+      "content": "月次締め後に更新する",
+      "author": "経理部"
+    }
+  ],
+  "pages": [
+    {
+      "title": "売上計算",
+      "purpose": "入力から帳票までの計算経路を説明する",
+      "scope": {
+        "sheets": ["入力", "計算"]
+      }
+    }
+  ]
+}

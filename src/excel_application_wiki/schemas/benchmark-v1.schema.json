@@ -1,0 +1,58 @@
+{
+  "$id": "https://openai.example/schemas/excel-application-wiki/benchmark-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "diagnostic_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "options": {
+      "type": "object"
+    },
+    "runs": {
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "type": "object"
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "object"
+    },
+    "workbook_characteristics": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "options",
+    "runs",
+    "summary",
+    "workbook_characteristics",
+    "status",
+    "diagnostic_count",
+    "notes"
+  ],
+  "title": "Excel Inspection Benchmark",
+  "type": "object"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/application-ir-v1.1.schema.json",
+  "title": "Excel Application IR 1.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "workbook_classification",
+    "nodes",
+    "edges",
+    "sheet_dependencies",
+    "diagnostics",
+    "analysis_scope",
+    "statistics"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "source": {"type": "object"},
+    "workbook_classification": {
+      "type": "object",
+      "required": ["kind", "confidence", "source_kind"]
+    },
+    "steering": {"type": "object"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "source_kind"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string"},
+          "name": {"type": "string"},
+          "source_kind": {"enum": ["source_fact", "derived_fact", "inferred_fact"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type", "source_kind"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "type": {"type": "string"},
+          "source_kind": {"enum": ["source_fact", "derived_fact", "inferred_fact"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "sheet_dependencies": {"type": "array"},
+    "diagnostics": {"type": "array"},
+    "analysis_scope": {"type": "object"},
+    "statistics": {"type": "object"}
+  },
+  "additionalProperties": true
+}

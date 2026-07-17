@@ -1,0 +1,123 @@
+{
+  "$id": "https://openai.example/schemas/excel-application-wiki/risk-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "analysis_scope": {
+      "type": "object"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "location": {
+            "type": "object"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "source_kind": {
+            "const": "derived_fact"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule_id",
+          "severity",
+          "title",
+          "description",
+          "location",
+          "confidence",
+          "source_kind"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "pack": {
+      "enum": [
+        "standard",
+        "strict",
+        "audit"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "type": "object"
+    },
+    "summary": {
+      "additionalProperties": true,
+      "properties": {
+        "finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "risk_rating": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "risk_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rule_counts": {
+          "type": "object"
+        },
+        "severity_counts": {
+          "type": "object"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "finding_count",
+        "severity_counts",
+        "rule_counts",
+        "risk_score",
+        "risk_rating",
+        "truncated"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "pack",
+    "summary",
+    "findings",
+    "analysis_scope"
+  ],
+  "title": "Excel Application Static Risk Report",
+  "type": "object"
+}

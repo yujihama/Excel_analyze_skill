@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/excel-application-wiki/inspection-v1.schema.json",
+  "title": "Excel OOXML Inspection v1 family",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "source",
+    "format",
+    "package",
+    "workbook",
+    "sheets",
+    "feature_coverage",
+    "diagnostics",
+    "analysis_scope"
+  ],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "status": {"enum": ["ok", "partial", "error"]},
+    "generated_at": {"type": "string"},
+    "source": {"$ref": "#/$defs/source"},
+    "format": {"type": "object"},
+    "package": {
+      "type": "object",
+      "required": ["part_count", "relationship_count", "parts", "relationships"],
+      "properties": {
+        "part_count": {"type": "integer", "minimum": 0},
+        "relationship_count": {"type": "integer", "minimum": 0},
+        "parts": {"type": "array", "items": {"type": "object"}},
+        "relationships": {"type": "array", "items": {"type": "object"}},
+        "unknown_inventory": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "workbook": {"type": "object"},
+    "styles": {"type": "object"},
+    "shared_strings": {"type": "object"},
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "state"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"type": "string"},
+          "state": {"type": "string"},
+          "formulas": {"type": "array"},
+          "tables": {"type": "array"},
+          "charts": {"type": "array"},
+          "diagnostics": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "integrations": {"type": "object"},
+    "feature_coverage": {"type": "object"},
+    "diagnostics": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/diagnostic"}
+    },
+    "analysis_scope": {"type": "object"}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["filename"],
+      "properties": {
+        "filename": {"type": "string"},
+        "size": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["severity", "code", "message"],
+      "properties": {
+        "severity": {"enum": ["info", "warning", "error"]},
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "part": {"type": "string"},
+        "location": {"type": "object"},
+        "details": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
